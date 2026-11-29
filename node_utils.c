@@ -14,7 +14,7 @@
 #include <limits.h>
 
 int				append_node(t_stack_node **stack, t_stack_node **last,
-						int numb);
+					int numb);
 t_stack_node	*find_last_node(t_stack_node *head);
 int				stack_len(t_stack_node *stack);
 int				is_sorted(t_stack_node *stack);

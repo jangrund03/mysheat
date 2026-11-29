@@ -52,8 +52,28 @@ typedef struct s_bench
 	unsigned long	counts[OP_COUNT];
 }				t_bench;
 
+typedef struct s_ctx
+{
+	t_stack_node	*a;
+	t_stack_node	*b;
+	t_bench			bench;
+	t_bench			*bench_ptr;
+	int				algo;
+	int				arg_start;
+	bool			bench_enabled;
+	bool			strategy_selected;
+}	t_ctx;
+
+void			init_ctx(t_ctx *ctx);
+bool			parse_args(t_ctx *ctx, int argc, char **argv);
+void			load_stack(t_ctx *ctx, int argc, char **argv);
+
 // adaptive.c
 void			adaptive(t_stack_node **a, t_stack_node **b, t_bench *bench);
+
+// bench_utils.c
+void			print_text(const char *text);
+void			print_number(unsigned long number);
 
 // complex.c
 void			complex(t_stack_node **a, t_stack_node **b, t_bench *bench);
@@ -105,7 +125,7 @@ void			stack_init(t_stack_node **a, char **av, bool flag_argc_2);
 
 // node_utils.c
 int				append_node(t_stack_node **stack, t_stack_node **last,
-						int numb);
+					int numb);
 t_stack_node	*find_last_node(t_stack_node *head);
 int				stack_len(t_stack_node *stack);
 int				is_sorted(t_stack_node *stack);
