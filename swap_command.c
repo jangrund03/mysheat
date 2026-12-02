@@ -13,10 +13,9 @@
 #include "push_swap.h"
 
 static void		swap(t_stack_node **head);
-void			sa(t_stack_node **a, bool checker, t_bench *bench);
-void			sb(t_stack_node **b, bool checker, t_bench *bench);
-void			ss(t_stack_node **a, t_stack_node **b, bool checker,
-					t_bench *bench);
+void			sa(t_stack_node **a, t_bench *bench);
+void			sb(t_stack_node **b, t_bench *bench);
+void			ss(t_stack_node **a, t_stack_node **b, t_bench *bench);
 
 static void	swap(t_stack_node **head)
 {
@@ -38,27 +37,24 @@ static void	swap(t_stack_node **head)
 	*head = second;
 }
 
-void	sa(t_stack_node **a, bool checker, t_bench *bench)
+void	sa(t_stack_node **a, t_bench *bench)
 {
 	swap(a);
 	bench_count(bench, OP_SA);
-	if (!checker)
-		write(1, "sa\n", 3);
+	write(1, "sa\n", 3);
 }
 
-void	sb(t_stack_node **b, bool checker, t_bench *bench)
+void	sb(t_stack_node **b, t_bench *bench)
 {
 	swap(b);
 	bench_count(bench, OP_SB);
-	if (!checker)
-		write(1, "sb\n", 3);
+	write(1, "sb\n", 3);
 }
 
-void	ss(t_stack_node **a, t_stack_node **b, bool checker, t_bench *bench)
+void	ss(t_stack_node **a, t_stack_node **b, t_bench *bench)
 {
 	swap(a);
 	swap(b);
 	bench_count(bench, OP_SS);
-	if (!checker)
-		write(1, "ss\n", 3);
+	write(1, "ss\n", 3);
 }

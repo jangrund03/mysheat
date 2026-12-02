@@ -30,16 +30,16 @@ void	finish_rotation(t_stack_node **s, t_stack_node *top, char here,
 		if (here == 'a')
 		{
 			if (top->above_median)
-				ra(s, 0, bench);
+				ra(s, bench);
 			else
-				rra(s, 0, bench);
+				rra(s, bench);
 		}
 		else if (here == 'b')
 		{
 			if (top->above_median)
-				rb(s, 0, bench);
+				rb(s, bench);
 			else
-				rrb(s, 0, bench);
+				rrb(s, bench);
 		}
 	}
 }

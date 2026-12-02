@@ -67,11 +67,11 @@ void	tiny_sort(t_stack_node **a, t_bench *bench)
 
 	highest = find_highest(*a);
 	if (*a == highest)
-		ra(a, 0, bench);
+		ra(a, bench);
 	else if ((*a)->next == highest)
-		rra(a, 0, bench);
+		rra(a, bench);
 	if ((*a)->value > (*a)->next->value)
-		sa(a, 0, bench);
+		sa(a, bench);
 }
 
 void	handle_five(t_stack_node **a, t_stack_node **b, t_bench *bench)
@@ -80,9 +80,9 @@ void	handle_five(t_stack_node **a, t_stack_node **b, t_bench *bench)
 	{
 		init_nodes(*a, *b);
 		finish_rotation(a, find_smallest(*a), 'a', bench);
-		pb(b, a, false, bench);
+		pb(b, a, bench);
 	}
 	tiny_sort(a, bench);
 	while (stack_len(*b) > 0)
-		pa(a, b, false, bench);
+		pa(a, b, bench);
 }

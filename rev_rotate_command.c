@@ -13,10 +13,9 @@
 #include "push_swap.h"
 
 static void	reverse_rotate(t_stack_node **stack);
-void		rra(t_stack_node **a, bool checker, t_bench *bench);
-void		rrb(t_stack_node **b, bool checker, t_bench *bench);
-void		rrr(t_stack_node **a, t_stack_node **b, bool checker,
-				t_bench *bench);
+void		rra(t_stack_node **a, t_bench *bench);
+void		rrb(t_stack_node **b, t_bench *bench);
+void		rrr(t_stack_node **a, t_stack_node **b, t_bench *bench);
 
 static void	reverse_rotate(t_stack_node **stack)
 {
@@ -36,27 +35,24 @@ static void	reverse_rotate(t_stack_node **stack)
 	*stack = last;
 }
 
-void	rra(t_stack_node **a, bool checker, t_bench *bench)
+void	rra(t_stack_node **a, t_bench *bench)
 {
 	reverse_rotate(a);
 	bench_count(bench, OP_RRA);
-	if (!checker)
-		write(1, "rra\n", 4);
+	write(1, "rra\n", 4);
 }
 
-void	rrb(t_stack_node **b, bool checker, t_bench *bench)
+void	rrb(t_stack_node **b, t_bench *bench)
 {
 	reverse_rotate(b);
 	bench_count(bench, OP_RRB);
-	if (!checker)
-		write(1, "rrb\n", 4);
+	write(1, "rrb\n", 4);
 }
 
-void	rrr(t_stack_node **a, t_stack_node **b, bool checker, t_bench *bench)
+void	rrr(t_stack_node **a, t_stack_node **b, t_bench *bench)
 {
 	reverse_rotate(a);
 	reverse_rotate(b);
 	bench_count(bench, OP_RRR);
-	if (!checker)
-		write(1, "rrr\n", 4);
+	write(1, "rrr\n", 4);
 }

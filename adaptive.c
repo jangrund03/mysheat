@@ -25,7 +25,7 @@ static bool	sort_small(t_stack_node **a, t_stack_node **b, t_bench *bench)
 	if (len == 2)
 	{
 		if ((*a)->value > (*a)->next->value)
-			sa(a, 0, bench);
+			sa(a, bench);
 		return (true);
 	}
 	if (len >= 3 && len <= 5)

@@ -28,16 +28,16 @@ static int	bubble_pass(t_stack_node **a, t_bench *bench)
 	{
 		if ((*a)->value > (*a)->next->value)
 		{
-			sa(a, false, bench);
+			sa(a, bench);
 			swapped = 1;
 		}
-		ra(a, false, bench);
+		ra(a, bench);
 		i++;
 	}
 	i = 0;
 	while (i < size - 1)
 	{
-		rra(a, false, bench);
+		rra(a, bench);
 		i++;
 	}
 	return (swapped);

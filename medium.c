@@ -33,13 +33,13 @@ static void	push_chunks(t_stack_node **a, t_stack_node **b, t_bench *bench)
 	{
 		if ((*a)->pre_index < limit)
 		{
-			pb(b, a, 0, bench);
+			pb(b, a, bench);
 			pushed++;
 			if ((*b)->pre_index > limit - chunk_size / 2)
-				rb(b, 0, bench);
+				rb(b, bench);
 		}
 		else
-			ra(a, 0, bench);
+			ra(a, bench);
 		if (pushed >= limit)
 			limit += chunk_size;
 	}
@@ -54,7 +54,7 @@ static void	push_back(t_stack_node **a, t_stack_node **b, t_bench *bench)
 		set_current_position(*b);
 		max = find_highest(*b);
 		finish_rotation(b, max, 'b', bench);
-		pa(a, b, 0, bench);
+		pa(a, b, bench);
 	}
 }
 

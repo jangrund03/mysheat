@@ -159,31 +159,26 @@ int				count_words(char *str, char sep);
 // static char	*copy_word(const char *str, char sep, int *consumed);
 
 // rotate_command.c
-void			ra(t_stack_node **a, bool checker, t_bench *bench);
-void			rb(t_stack_node **b, bool checker, t_bench *bench);
-void			rr(t_stack_node **a, t_stack_node **b, bool checker,
-					t_bench *bench);
+void			ra(t_stack_node **a, t_bench *bench);
+void			rb(t_stack_node **b, t_bench *bench);
+void			rr(t_stack_node **a, t_stack_node **b, t_bench *bench);
 // static void	rotate(t_stack_node **stack);
 
 // swap_command.c
-void			sa(t_stack_node **a, bool checker, t_bench *bench);
-void			sb(t_stack_node **b, bool checker, t_bench *bench);
-void			ss(t_stack_node **a, t_stack_node **b, bool checker,
-					t_bench *bench);
+void			sa(t_stack_node **a, t_bench *bench);
+void			sb(t_stack_node **b, t_bench *bench);
+void			ss(t_stack_node **a, t_stack_node **b, t_bench *bench);
 // static void	swap(t_stack_node **head);
 
 // rev_rotate_command.c
-void			rra(t_stack_node **a, bool checker, t_bench *bench);
-void			rrb(t_stack_node **b, bool checker, t_bench *bench);
-void			rrr(t_stack_node **a, t_stack_node **b, bool checker,
-					t_bench *bench);
+void			rra(t_stack_node **a, t_bench *bench);
+void			rrb(t_stack_node **b, t_bench *bench);
+void			rrr(t_stack_node **a, t_stack_node **b, t_bench *bench);
 // static void	reverse_rotate(t_stack_node **stack);
 
 // push_command.c
-void			pa(t_stack_node **a, t_stack_node **b, bool checker,
-					t_bench *bench);
-void			pb(t_stack_node **b, t_stack_node **a, bool checker,
-					t_bench *bench);
+void			pa(t_stack_node **a, t_stack_node **b, t_bench *bench);
+void			pb(t_stack_node **b, t_stack_node **a, t_bench *bench);
 // static void	push(t_stack_node **src, t_stack_node **dest);
 
 // disorder.c
