@@ -12,7 +12,7 @@
 
 NAME = push_swap
 CC = cc
-FLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror
 SRCS = adaptive.c complex.c disorder.c error_utils.c\
 ft_strcmp.c main.c medium.c node_utils.c push_command.c\
 push_swap_commands.c push_swap_init.c rev_rotate_command.c\
@@ -26,11 +26,13 @@ $(NAME):	$(OBJS)
 
 clean:
 	rm -f $(OBJS)
-fclean:
+
+fclean: clean
 	rm -f $(NAME)
+
 re: fclean all
 
-.PHONY: all clean fclean re test
+.PHONY: all clean fclean re
 
 
 

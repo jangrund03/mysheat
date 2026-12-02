@@ -75,6 +75,9 @@ void			adaptive(t_stack_node **a, t_stack_node **b, t_bench *bench);
 void			print_text(const char *text);
 void			print_number(unsigned long number);
 
+// bench.c
+void			print_benchmark(t_bench *bench, int algo);
+
 // complex.c
 void			complex(t_stack_node **a, t_stack_node **b, t_bench *bench);
 // static void	move_nodes(t_stack_node **a, t_stack_node **b);
