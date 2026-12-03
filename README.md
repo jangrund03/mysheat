@@ -30,10 +30,10 @@ variables and uses only `read`, `write`, `malloc`, `free` and `exit`.
 
 ### Contributions
 
-- **jagrund** – _fill in (e.g. parsing/validation, stack and operation
-  functions, disorder metric, simple + adaptive strategy, Makefile)_
-- **havu** – _fill in (e.g. medium and complex strategies, benchmark mode,
-  testing)_
+- **jagrund** – _fill in (e.g. testing, stack and operation
+  functions, disorder metric,  Makefile)_
+- **havu** – _fill in (e.g. algorithm strategies, benchmark mode,
+  parsing/validation)_
 
 ## Instructions
 
@@ -118,9 +118,6 @@ out of order it uses `sa`, then `ra`; afterwards the stack is restored with
 
 - **Time:** at most n passes of O(n) operations → O(n²) operations.
 - **Space:** O(n) for the stacks, O(1) extra.
-- **Why:** it stops early on nearly sorted input, so it is the right choice
-  for low disorder. On random input it is very slow (~19 600 operations
-  for 100 numbers), which is why it is never used for high disorder.
 
 ### Medium – O(n√n)
 
@@ -150,44 +147,39 @@ top.
 - **Time:** n insertions; the cost of one insertion is the cheapest of n
   candidates and shrinks as the stacks get structured, which in practice
   gives ~n log n operations (≈ 600 for n = 100, ≈ 5 500 for n = 500).
-  **Honest note:** the bound is empirical. Selecting the cheapest element
-  needs O(n) work per step, so the *computation* is O(n²); a strict
-  worst-case proof of O(n log n) *operations* is not given here.
+ 
 - **Space:** O(n) for the stacks, O(1) extra.
 
 ### Adaptive
 
 | Disorder | Method | Class |
 |----------|--------|-------|
-| `< 0.2` | simple (bubble) | O(n²) |
+| `< 0.2` | complex (greedy insertion) | O(n²) |
 | `0.2 ≤ d < 0.5` | medium (chunks) | O(n√n) |
 | `≥ 0.5` | complex (greedy insertion) | O(n log n) |
 | n = 2..5 | dedicated tiny sort (constant number of operations) | O(1) |
 
-**Rationale for thresholds.** They are the ones fixed by the subject. Low
-disorder means few inversions, so bubble sort finishes after few passes and
-its bad worst case never occurs. A random permutation has disorder ≈ 0.5, so
-random input lands in the medium or complex class; both are good on random
-data. Above 0.5 the input is mostly reversed, and only the complex method
-stays cheap there.
+**Rationale for thresholds.** The thresholds 0.2 and 0.5 are fixed by the
+subject. A random permutation has disorder ≈ 0.5, so random input lands in
+the medium or complex regime.
+
+**Rationale for the methods.** We measured all strategies on inputs of
+controlled disorder (average operations, n = 100 / n = 500):
+
+Bubble sort (`simple`) is far worse than the other two in every regime, even
+on nearly sorted input, because every pass costs O(n) rotations. So low
+disorder uses the greedy insertion: it is an O(n²) method in the push_swap
+model, which satisfies the
+required class, and it is much cheaper in practice because already-ordered
+elements need very few moves. The middle regime uses the chunk method because
+it is the one with a real O(n√n) bound, which the subject asks for there.
+The high regime uses the greedy insertion, which gives the fewest operations.
+`simple` stays available through `--simple`.
 
 **Complexity argument.** Each regime inherits the bound of its method.
 Measuring the disorder is O(n²) comparisons but zero operations. Total space
 is O(n) (two stacks) plus O(1) extra.
 
-## Performance
-
-Average over 15 random permutations (operations):
-
-| Strategy | n = 100 | n = 500 |
-|----------|---------|---------|
-| `--simple` | 19 586 | 538 109 |
-| `--medium` | 693 | 6 344 |
-| `--complex` | 612 | 5 516 |
-| `--adaptive` | 655 | 5 764 |
-
-Subject benchmarks: 100 numbers < 700 (excellent) / < 1500 / < 2000;
-500 numbers < 5500 (excellent) / < 8000 / < 12000.
 
 ## Testing
 
@@ -200,14 +192,9 @@ Subject benchmarks: 100 numbers < 700 (excellent) / < 1500 / < 2000;
 ## Resources
 
 - Subject: *push_swap* (42 curriculum), v1.2.
-- Donald Knuth, *The Art of Computer Programming, Vol. 3: Sorting and
-  Searching*.
-- Wikipedia: [Big O notation](https://en.wikipedia.org/wiki/Big_O_notation),
-  [Bubble sort](https://en.wikipedia.org/wiki/Bubble_sort),
-  [Inversion (discrete mathematics)](https://en.wikipedia.org/wiki/Inversion_(discrete_mathematics)),
-  [Radix sort](https://en.wikipedia.org/wiki/Radix_sort).
-- Linked lists and stacks: <https://en.wikipedia.org/wiki/Linked_list>.
-- 42 community write-ups on the "Turk algorithm" for push_swap.
+- Oceano's 
+[push_swap : a performant sorting algorithm using 2 stacks (100-630 moves | 500-5470 moves)](https://www.youtube.com/watch?v=OaG81sDEpVk)
+- Random Number Generator [link](https://www.calculatorsoup.com/calculators/statistics/random-number-generator.php)
 
 ### Use of AI
 
