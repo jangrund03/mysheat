@@ -41,7 +41,7 @@ static void	sort_by_disorder(t_stack_node **a, t_stack_node **b,
 		t_bench *bench, double dis)
 {
 	if (dis < 0.2)
-		simple(a, b, bench);
+		complex(a, b, bench);
 	else if (dis < 0.5)
 		medium(a, b, bench);
 	else
