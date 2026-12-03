@@ -84,4 +84,3 @@ static int	get_flag(char *arg)
 	else
 		return (0);
 }
-
