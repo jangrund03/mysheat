@@ -14,6 +14,7 @@
 
 void		complex(t_stack_node **a, t_stack_node **b, t_bench *bench);
 static void	move_nodes(t_stack_node **a, t_stack_node **b, t_bench *bench);
+static void	rotate_smallest_top(t_stack_node **a, t_bench *bench);
 static void	rotate_both(t_stack_node **a, t_stack_node **b,
 				t_stack_node *cheapest_node, t_bench *bench);
 static void	rev_rotate_both(t_stack_node **a, t_stack_node **b,
@@ -53,12 +54,27 @@ static void	move_nodes(t_stack_node **a, t_stack_node **b, t_bench *bench)
 	pa(a, b, bench);
 }
 
-void	complex(t_stack_node **a, t_stack_node **b, t_bench *bench)
+static void	rotate_smallest_top(t_stack_node **a, t_bench *bench)
 {
 	t_stack_node	*smallest;
-	int				len_a;
+
+	set_current_position(*a);
+	smallest = find_smallest(*a);
+	if (smallest->above_median)
+		while (*a != smallest)
+			ra(a, bench);
+	else
+		while (*a != smallest)
+			rra(a, bench);
+}
+
+void	complex(t_stack_node **a, t_stack_node **b, t_bench *bench)
+{
+	int	len_a;
 
 	len_a = stack_len(*a);
+	if (len_a < 2 || is_sorted(*a))
+		return ;
 	if (len_a == 5)
 	{
 		handle_five(a, b, bench);
@@ -72,12 +88,5 @@ void	complex(t_stack_node **a, t_stack_node **b, t_bench *bench)
 		init_nodes(*a, *b);
 		move_nodes(a, b, bench);
 	}
-	set_current_position(*a);
-	smallest = find_smallest(*a);
-	if (smallest->above_median)
-		while (*a != smallest)
-			ra(a, bench);
-	else
-		while (*a != smallest)
-			rra(a, bench);
+	rotate_smallest_top(a, bench);
 }
